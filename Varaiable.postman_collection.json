@@ -1,0 +1,177 @@
+{
+	"info": {
+		"_postman_id": "efc24a33-c3d3-4b22-aa14-f6d8fd1148e3",
+		"name": "Varaiable",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "50722973",
+		"_collection_link": "https://himanshukabra9801-5256329.postman.co/workspace/afdd64ee-d0ca-4faf-8aef-24574b71378e/collection/50722973-efc24a33-c3d3-4b22-aa14-f6d8fd1148e3?action=share&source=collection_link&creator=50722973"
+	},
+	"item": [
+		{
+			"name": "getAllStudent",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"\r",
+							"/// to check the status cod"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{url}}",
+					"host": [
+						"{{url}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get student details from global varaiable",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{url}}/S102",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"S102"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get student details from colection varaibale",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{collection variable}}/S102",
+					"host": [
+						"{{collection variable}}"
+					],
+					"path": [
+						"S102"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get student details from environment varaiable",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{Env_Varaiable}}/S102",
+					"host": [
+						"{{Env_Varaiable}}"
+					],
+					"path": [
+						"S102"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get student details from local",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"pm.variables.set(\"local_var\",\"http://localhost:3000/students\");\r",
+							"pm.variables.set(\"local_id\",\"S103\");\r",
+							"\r",
+							"//to set global, collectionVariables, environment variables\r",
+							"pm.globals.set(\"glo_var\",\"http://localhost:3000/students\");\r",
+							"pm.collectionVariables.set(\"col_var\",\"http://localhost:3000/students\");\r",
+							"pm.environment.set(\"env_var\",\"http://localhost:3000/students\");\r",
+							"\r",
+							"//unset method to delete the data"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"console.log(pm.globals.get(\"glo_var\"))\r",
+							"console.log(pm.collectionVariables.get(\"col_var\"))\r",
+							"console.log(pm.environment.get(\"env_var\"))\r",
+							"\r",
+							"\r",
+							"//to delete\r",
+							"pm.globals.unset(\"glo_var\")\r",
+							"pm.collectionVariables.unset(\"col_var\")\r",
+							"pm.collectionVariables.unset(\"col_var\")"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{local_var}}/{{local_id}}",
+					"host": [
+						"{{local_var}}"
+					],
+					"path": [
+						"{{local_id}}"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "collection variable",
+			"value": ""
+		}
+	]
+}

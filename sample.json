@@ -1,0 +1,49 @@
+{
+  "employees": [
+    {
+      "name": "Abhishek Kadam",
+      "role": "java developer",
+      "skills": [
+        "Java",
+        "Selenium",
+        "Postman",
+        "Selenium"
+      ],
+      "id": "101"
+    },
+    {
+      "id": "102",
+      "name": "Priya Sharma",
+      "role": "Frontend Developer",
+      "skills": [
+        "JavaScript",
+        "React",
+        "CSS"
+      ],
+      "active": false
+    },
+    {
+      "id": "0009",
+      "name": "Abhishek kadam",
+      "role": "Test Automation Engineer",
+      "skills": [
+        "Java",
+        "Selenium",
+        "Postman",
+        "Cucumber"
+      ]
+    },
+    {
+      "id": "d08d",
+      "name": "Abhishek Kadam",
+      "role": "Test Automation Engineer",
+      "skills": [
+        "Java",
+        "Selenium",
+        "Postman",
+        "Selenium"
+      ]
+    }
+  ]
+ 
+}

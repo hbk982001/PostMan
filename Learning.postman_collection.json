@@ -1,0 +1,193 @@
+{
+	"info": {
+		"_postman_id": "0db6c348-8a46-48da-bd81-b7280f337a62",
+		"name": "Learning",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "50722973",
+		"_collection_link": "https://himanshukabra9801-5256329.postman.co/workspace/afdd64ee-d0ca-4faf-8aef-24574b71378e/collection/50722973-0db6c348-8a46-48da-bd81-b7280f337a62?action=share&source=collection_link&creator=50722973"
+	},
+	"item": [
+		{
+			"name": "Getrequest",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"//assertions for header\r",
+							"\r",
+							"pm.test(\"Content-Type header is present\",()=>{\r",
+							"    pm.response.to.have.header(\"Content-Type\")\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Content-Type header is application/json\", ()=>{\r",
+							"    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"application/json\")\r",
+							"});\r",
+							"\r",
+							"//response time assertions\r",
+							"\r",
+							"pm.test(\"Response time is less than 200 ms\",()=>{\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+							"});\r",
+							"\r",
+							"\r",
+							"//response body\r",
+							"\r",
+							"const jsonData = pm.response.json();\r",
+							"pm.test(\"Response body contains two employees\", () => {\r",
+							"    pm.expect(jsonData).to.be.an(\"array\");\r",
+							"    \r",
+							"    \r",
+							"});\r",
+							"\r",
+							"pm.test(\"Each employee has an id as string\", () => {\r",
+							"    jsonData.forEach(emp => {\r",
+							"        pm.expect(emp.name).to.be.a(\"string\");\r",
+							"    });\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Course contain java\", () => {\r",
+							"    jsonData.forEach(emp=> {\r",
+							"        pm.expect(emp.skills).to.have(\"React\");\r",
+							"    }); \r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/employees/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"employees",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Putrequest",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"name\": \"Abhishek Kadam\",\r\n        \"role\": \"Test Automation Engineer\",\r\n        \"skills\": [\r\n            \"Java\",\r\n            \"Selenium\",\r\n            \"Postman\",\r\n            \"Selenium\"\r\n        ]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/employees/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"employees",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Deleterequest",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/employees/22b9",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"employees",
+						"22b9"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "PutRequest",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"//this all are status code assertions\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Successfull put request\", function () {\r",
+							"    pm.expect(pm.response.code).to.oneOf([201,200]);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Status code name has string\",()=>{\r",
+							"    pm.response.to.have.status(\"OK\")\r",
+							"});\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"name\": \"Abhishek Kadam\",\r\n        \"role\": \"java developer\",\r\n        \"skills\": [\r\n            \"Java\",\r\n            \"Selenium\",\r\n            \"Postman\",\r\n            \"Selenium\"\r\n        ]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/employees/101",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"employees",
+						"101"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

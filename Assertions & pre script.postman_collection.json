@@ -1,0 +1,315 @@
+{
+	"info": {
+		"_postman_id": "ceaf0b47-73f2-404a-86aa-e1bc4aa89949",
+		"name": "Assertions & pre script",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "50722973",
+		"_collection_link": "https://himanshukabra9801-5256329.postman.co/workspace/afdd64ee-d0ca-4faf-8aef-24574b71378e/collection/50722973-ceaf0b47-73f2-404a-86aa-e1bc4aa89949?action=share&source=collection_link&creator=50722973"
+	},
+	"item": [
+		{
+			"name": "getAllStudent",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"\r",
+							"/// to check the status cod"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/students",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"students"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Single Student Get Request",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"\r",
+							"/// to check teh status code\r",
+							"\r",
+							"///get & put service have status code 200\r",
+							"///post have 201\r",
+							"///delete have 200\r",
+							"pm.test(\"Status code is 200\", () =>{\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"//check the response code one of\r",
+							"pm.test(\"Successfull get request\",()=>{\r",
+							"    pm.expect(pm.response.code).to.be.oneOf([201,200]);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response text have Ok\",()=>{\r",
+							"    pm.response.to.have.status(\"OK\");\r",
+							"});\r",
+							"\r",
+							"\r",
+							"//header\r",
+							"\r",
+							"pm.test(\"Content-Type header is present\",()=>{\r",
+							"    pm.response.to.have.header(\"Content-Type\")\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Content-Type header is application/json\",()=>{\r",
+							"    pm.response.to.have.header(\"Content-Type\", \"application/json\");\r",
+							"});\r",
+							"\r",
+							"//we also have assertion for cookie but its not generated so avoided its\r",
+							"\r",
+							"//response responseTime\r",
+							"\r",
+							"pm.test(\"Response time is less than 200ms\", () => {\r",
+							"    pm.expect(pm.response.responseTime).to.below(200);\r",
+							"});\r",
+							"\r",
+							"\r",
+							"//response body\r",
+							"\r",
+							"const jsonData = pm.response.json();\r",
+							"pm.test(\"test data type of the response\",()=>{\r",
+							"    pm.expect(jsonData).to.be.an(\"object\");\r",
+							"    pm.expect(jsonData.name).to.be.a(\"string\");\r",
+							"    pm.expect(jsonData.id).to.be.a(\"string\");\r",
+							"    pm.expect(jsonData.courses).to.be.an(\"array\");\r",
+							"})\r",
+							"\r",
+							"//response body array check\r",
+							"pm.test(\"test if the courses array contains Computer Science\",()=>{\r",
+							"    pm.expect(jsonData.courses).to.include(\"Computer Science\");\r",
+							"    //pm.expect(jsonData.courses).to.have.members([\"Software Testing\",\"Data Structures\"]);\r",
+							"    });\r",
+							"\r",
+							"//response body value check\r",
+							"\r",
+							"pm.test(\"check the value of elements \",()=>{\r",
+							"    pm.expect(jsonData.id).to.eql(\"S101\");\r",
+							"    pm.expect(jsonData.name).to.eql(\"Rahul Sharma\");\r",
+							"    pm.expect(jsonData.location).to.eql(\"Pune, India\");\r",
+							"    pm.expect(jsonData.courses[0]).to.eql(\"Computer Science\");\r",
+							"    pm.expect(jsonData.courses[1]).to.eql(\"Mathematics\");\r",
+							"\r",
+							"});\r",
+							"\r",
+							"//json schema validation\r",
+							"\r",
+							"//generate the schema online\r",
+							"var schema={\r",
+							"  \"$schema\": \"http://json-schema.org/draft-04/schema#\",\r",
+							"  \"type\": \"object\",\r",
+							"  \"properties\": {\r",
+							"    \"id\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"name\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"location\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"courses\": {\r",
+							"      \"type\": \"array\",\r",
+							"      \"items\": [\r",
+							"        {\r",
+							"          \"type\": \"string\"\r",
+							"        },\r",
+							"        {\r",
+							"          \"type\": \"string\"\r",
+							"        },\r",
+							"        {\r",
+							"          \"type\": \"string\"\r",
+							"        },\r",
+							"        {\r",
+							"          \"type\": \"string\"\r",
+							"        }\r",
+							"      ]\r",
+							"    }\r",
+							"  },\r",
+							"  \"required\": [\r",
+							"    \"id\",\r",
+							"    \"name\",\r",
+							"    \"location\",\r",
+							"    \"courses\"\r",
+							"  ]\r",
+							"}\r",
+							"\r",
+							"//validation of schema with TV4 class\r",
+							"\r",
+							"pm.test(\"Schema is valid\",()=>{\r",
+							"    pm.expect(tv4.validate(jsonData, schema)).to.be.true;\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/students/S101",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"students",
+						"S101"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "PostSingleRequest response code assertion",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", () =>{\r",
+							"    pm.response.to.have.status(201);\r",
+							"});\r",
+							"\r",
+							"//check the response code one of\r",
+							"pm.test(\"Successfull get request\",()=>{\r",
+							"    pm.expect(pm.response.code).to.be.oneOf([201,200]);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response text have Created\",()=>{\r",
+							"    pm.response.to.have.status(\"Created\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n   \r\n    \"name\": \"Rahul Sharma\",\r\n    \"location\": \"Pune, India\",\r\n    \"courses\": [\r\n        \"Computer Science\",\r\n        \"Mathematics\",\r\n        \"Data Structures\",\r\n        \"Software Testing\"\r\n    ]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/students",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"students"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "PutSingleStudentRequest with header assertion",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"///header\r",
+							"\r",
+							"pm.test(\"Content-Type header is present\",()=>{\r",
+							"    pm.response.to.have.header(\"Content-Type\")\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Content-Type header is application/json\",()=>{\r",
+							"    pm.response.to.have.header(\"Content-Type\", \"application/json\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n   \r\n    \"name\": \"Rahul Sharma\",\r\n    \"location\": \"Pune, India\",\r\n    \"courses\": [\r\n        \"Computer Science\",\r\n        \"Mechanics\",\r\n        \"Data Structures\",\r\n        \"Software Testing\"\r\n    ]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/students/9893",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"students",
+						"9893"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					"console.log(\"The test is tarting\")"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					"console.log(\"the test is end\")"
+				]
+			}
+		}
+	]
+}

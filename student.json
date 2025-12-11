@@ -1,0 +1,69 @@
+{
+  "students": [
+    {
+      "id": "S101",
+      "name": "Rahul Sharma",
+      "location": "Pune, India",
+      "courses": [
+        "Computer Science",
+        "Mathematics",
+        "Data Structures",
+        "Software Testing"
+      ]
+    },
+    {
+      "id": "S102",
+      "name": "Priya Verma",
+      "location": "Mumbai, India",
+      "courses": [
+        "Physics",
+        "Chemistry",
+        "Biology"
+      ]
+    },
+    {
+      "id": "S103",
+      "name": "Amit Patel",
+      "location": "Delhi, India",
+      "courses": [
+        "Economics",
+        "Statistics",
+        "Business Management",
+        "Accounting"
+      ]
+    },
+    {
+      "name": "Rahul Sharma",
+      "location": "Pune, India",
+      "courses": [
+        "Computer Science",
+        "Mechanics",
+        "Data Structures",
+        "Software Testing"
+      ],
+      "id": "9893"
+    },
+    {
+      "id": "6ff7",
+      "name": "Rahul Sharma",
+      "location": "Pune, India",
+      "courses": [
+        "Computer Science",
+        "Mathematics",
+        "Data Structures",
+        "Software Testing"
+      ]
+    },
+    {
+      "id": "8ee1",
+      "name": "Rahul Sharma",
+      "location": "Pune, India",
+      "courses": [
+        "Computer Science",
+        "Mathematics",
+        "Data Structures",
+        "Software Testing"
+      ]
+    }
+  ]
+}
